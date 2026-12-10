@@ -1,65 +1,62 @@
-<div align="center">
-
 # 📚 Library API
 
-**API RESTful moderna construída com Spring Boot, PostgreSQL, Docker e CI/CD automatizado.**
+API RESTful construída com Spring Boot, PostgreSQL, Docker e CI/CD automatizado.
 
-[![Java](https://img.shields.io/badge/Java-17-orange.svg?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2.0-brightgreen.svg?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue.svg?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
-[![GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF.svg?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/features/actions)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 
-<p align="center">
-  <a href="#-principais-recursos">Recursos</a> •
-  <a href="#-requisitos">Requisitos</a> •
-  <a href="#-inicialização-rápida-com-docker">Docker</a> •
-  <a href="#-variáveis-de-ambiente-envs">Variáveis de Ambiente</a> •
-  <a href="#-execução-local-desenvolvimento">Execução Local</a> •
-  <a href="#-esteira-de-cicd-github-actions">CI/CD</a> •
-  <a href="#-estrutura-do-projeto">Estrutura</a>
-</p>
+> API de gerenciamento de biblioteca, organizada para rodar inteira com Docker Compose (API + PostgreSQL) ou localmente com Maven. Os endpoints da API ainda não estão documentados neste README — consulte o código em `src/main/java` para ver as rotas disponíveis.
 
-</div>
+## Principais recursos
 
----
+- 🚀 **Arquitetura moderna**: Spring Boot com JPA/Hibernate e HikariCP para alta performance em pool de conexões.
+- 🐘 **Banco de dados PostgreSQL**: integrado, com migração automática via Hibernate e suporte a profiles.
+- 🐳 **Docker multi-stage build**: imagem final enxuta baseada em Alpine Linux (`eclipse-temurin:17-jre-alpine`), com tamanho reduzido e inicialização rápida.
+- 🔒 **Segurança em contêineres**: a aplicação roda como usuário sem privilégios (`non-root user`) dentro do contêiner.
+- 🩺 **Healthcheck nativo**: Spring Boot Actuator (`/actuator/health`), acoplado ao `docker-compose` e a readiness/liveness do Kubernetes.
+- ⚙️ **Configuração via `.env`**: orientada a 12-Factor App, separando configurações de ambiente e credenciais do código.
+- 🧪 **Testes automatizados com H2**: bateria de testes que roda sem depender de banco externo, além de integração com PostgreSQL no CI.
+- 🤖 **CI/CD automatizado**: pipeline no GitHub Actions que valida compilação, testes unitários, build da imagem Docker e integridade da stack.
 
-## 🌟 Principais Recursos
+## Tecnologias
 
-- 🚀 **Arquitetura Moderna**: Spring Boot com JPA/Hibernate e HikariCP para alta performance em pool de conexões.
-- 🐘 **Banco de Dados PostgreSQL**: Totalmente integrado com suporte a migração automática via Hibernate e suporte a profiles.
-- 🐳 **Docker Multi-Stage Build**: Imagem final enxuta baseada em Alpine Linux (`eclipse-temurin:17-jre-alpine`), garantindo tamanho reduzido e inicialização ultrarrápida.
-- 🔒 **Segurança em Contêineres**: A aplicação é executada como usuário sem privilégios (`non-root user`) dentro do contêiner.
-- 🩺 **Healthcheck Nativo**: Integração com Spring Boot Actuator (`/actuator/health`) acoplado ao `docker-compose` e Kubernetes readiness/liveness.
-- ⚙️ **Configuração Elegante via `.env`**: Totalmente orientada a 12-Factor App, separando configurações de ambiente e credenciais do código.
-- 🧪 **Testes Automatizados com H2**: Bateria de testes que roda sem depender de banco externo ligado para testes unitários, além de integração com PostgreSQL no CI.
-- 🤖 **CI/CD Automatizado**: Pipeline no GitHub Actions que valida compilação, testes unitários, build da imagem Docker e integridade da stack.
+| Camada | Tecnologias |
+|---|---|
+| Linguagem | Java 17 |
+| Framework | Spring Boot (JPA/Hibernate, Actuator) |
+| Banco de dados | PostgreSQL 16 (H2 nos testes) |
+| Build | Maven (com wrapper `./mvnw` incluso) |
+| Contêineres | Docker, Docker Compose |
+| CI/CD | GitHub Actions |
 
----
+## Requisitos
 
-## 📋 Requisitos
+Para executar com contêineres:
 
-Para executar a aplicação com contêineres:
 - [Docker Engine](https://docs.docker.com/engine/install/) `>= 24.0`
 - [Docker Compose](https://docs.docker.com/compose/) `>= 2.20`
 
 Para desenvolvimento local direto na máquina:
+
 - [Java JDK 17](https://adoptium.net/) ou superior
 - [Maven 3.8+](https://maven.apache.org/) (ou utilize o `./mvnw` incluso)
 
----
-
-## 🚀 Inicialização Rápida com Docker
+## Inicialização rápida com Docker
 
 A forma mais simples e recomendada para rodar toda a aplicação e o banco de dados PostgreSQL é via Docker Compose.
 
-### 1. Clonar e Acessar o Diretório
+### 1. Clonar o repositório
 
 ```bash
+git clone https://github.com/Benevanio/libraryapi.git
 cd libraryapi
 ```
 
-### 2. Configurar o Arquivo `.env`
+### 2. Configurar o arquivo `.env`
 
 O projeto já contém um arquivo `.env.example` documentado. Crie seu `.env` a partir dele:
 
@@ -67,41 +64,33 @@ O projeto já contém um arquivo `.env.example` documentado. Crie seu `.env` a p
 cp .env.example .env
 ```
 
-> **Dica:** Os valores padrão já vêm configurados para rodar perfeitamente no Docker!
+> Os valores padrão já vêm configurados para rodar no Docker.
 
-### 3. Subir os Contêineres
-
-Execute o comando abaixo para construir a imagem da API e inicializar o PostgreSQL:
+### 3. Subir os contêineres
 
 ```bash
 docker compose up -d --build
 ```
 
-O Docker Compose cuidará de:
-1. Subir o contêiner do **PostgreSQL 16**.
-2. Aguardar o banco ficar **100% saudável** (`condition: service_healthy`).
-3. Construir e iniciar a **Library API** conectando-se ao banco.
+O Docker Compose:
 
-### 4. Verificar o Status e Logs
+1. Sobe o contêiner do **PostgreSQL 16**.
+2. Aguarda o banco ficar saudável (`condition: service_healthy`).
+3. Constrói e inicia a **Library API** conectando-se ao banco.
 
-Para acompanhar os logs em tempo real:
+### 4. Verificar status e logs
+
 ```bash
 docker compose logs -f app
-```
-
-Para verificar o status de saúde dos contêineres:
-```bash
 docker compose ps
 ```
 
-### 5. Testar a Aplicação
-
-Acesse no navegador ou via terminal:
+### 5. Testar a aplicação
 
 - **Healthcheck**: [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health)
-- **Info da Aplicação**: [http://localhost:8080/actuator/info](http://localhost:8080/actuator/info)
+- **Info da aplicação**: [http://localhost:8080/actuator/info](http://localhost:8080/actuator/info)
 
-### 6. Parar a Aplicação
+### 6. Parar a aplicação
 
 ```bash
 # Para os contêineres mantendo os dados do banco
@@ -111,11 +100,9 @@ docker compose down
 docker compose down -v
 ```
 
----
+## Variáveis de ambiente
 
-## ⚙️ Variáveis de Ambiente (Envs)
-
-As variáveis de ambiente são centralizadas nos arquivos `.env` e mapeadas no `src/main/resources/application.yml`.
+As variáveis de ambiente são centralizadas no arquivo `.env` e mapeadas em `src/main/resources/application.yml`.
 
 | Variável | Padrão | Descrição |
 | :--- | :--- | :--- |
@@ -133,18 +120,20 @@ As variáveis de ambiente são centralizadas nos arquivos `.env` e mapeadas no `
 | `JPA_FORMAT_SQL` | `true` | Formata as queries SQL para fácil leitura |
 | `JAVA_OPTS` | `-XX:+UseContainerSupport...` | Flags de controle de memória da JVM no contêiner |
 
----
+> ⚠️ Os valores padrão do `.env.example` (como a senha `postgres123`) são apenas para desenvolvimento local. Nunca use essas credenciais em ambiente de produção.
 
-## 💻 Execução Local (Desenvolvimento)
+## Execução local (desenvolvimento)
 
-Caso queira rodar o Java diretamente na sua máquina e apenas o PostgreSQL no Docker:
+Para rodar o Java diretamente na máquina e apenas o PostgreSQL no Docker:
 
-### 1. Iniciar apenas o banco PostgreSQL:
+### 1. Iniciar apenas o banco PostgreSQL
+
 ```bash
 docker compose up -d postgres
 ```
 
-### 2. Ajustar o `.env` ou rodar a aplicação com `DB_HOST=localhost`:
+### 2. Rodar a aplicação com `DB_HOST=localhost`
+
 ```bash
 # Linux/macOS
 export DB_HOST=localhost
@@ -155,7 +144,8 @@ $env:DB_HOST="localhost"
 .\mvnw.cmd spring-boot:run
 ```
 
-### 3. Rodar os Testes Automatizados:
+### 3. Rodar os testes automatizados
+
 ```bash
 # Linux/macOS
 ./mvnw clean test
@@ -164,11 +154,9 @@ $env:DB_HOST="localhost"
 .\mvnw.cmd clean test
 ```
 
----
+## Esteira de CI/CD (GitHub Actions)
 
-## 🔄 Esteira de CI/CD (GitHub Actions)
-
-O projeto conta com um fluxo de CI simples, direto e rápido configurado em `.github/workflows/ci.yml`.
+O projeto conta com um fluxo de CI configurado em `.github/workflows/ci.yml`:
 
 ```mermaid
 flowchart LR
@@ -176,14 +164,12 @@ flowchart LR
     B --> C[Docker Build]
 ```
 
-### O que o CI faz:
-1. **Checkout do código**: Baixa o repositório na máquina virtual do GitHub Actions.
-2. **Build da imagem Docker**: Executa `docker build .`, que compila o projeto dentro do estágio builder do Dockerfile e valida a geração da imagem final.
+O que o CI faz:
 
----
+1. **Checkout do código**: baixa o repositório na máquina virtual do GitHub Actions.
+2. **Build da imagem Docker**: executa `docker build .`, que compila o projeto dentro do estágio builder do Dockerfile e valida a geração da imagem final.
 
-
-## 🛠️ Comandos Docker Úteis
+## Comandos Docker úteis
 
 ```bash
 # Visualizar logs da aplicação em tempo real
@@ -202,8 +188,37 @@ docker compose exec postgres psql -U postgres -d librarydb
 docker compose up -d --build
 ```
 
----
+## Estrutura
 
-<div align="center">
-  <sub>Desenvolvido com carinho para o ecossistema <strong>Library API</strong>.</sub>
-</div>
+```text
+libraryapi/
+├── src/
+│   ├── main/
+│   │   ├── java/                    # Código-fonte da API
+│   │   └── resources/
+│   │       └── application.yml      # Configuração do Spring Boot (lê as variáveis do .env)
+│   └── test/                        # Testes automatizados (H2)
+├── .github/workflows/ci.yml         # Pipeline de CI/CD
+├── Dockerfile                       # Build multi-stage (Alpine + usuário non-root)
+├── docker-compose.yml               # API + PostgreSQL 16
+├── .env.example                     # Exemplo documentado das variáveis de ambiente
+├── pom.xml                          # Dependências e build Maven
+└── mvnw / mvnw.cmd                  # Maven Wrapper
+```
+
+## Como contribuir
+
+1. Faça um fork do repositório.
+2. Crie uma branch para a sua mudança (`git checkout -b minha-mudanca`).
+3. Faça commit das alterações (`git commit -m "Descreva a mudança"`).
+4. Envie para o seu fork (`git push origin minha-mudanca`) e abra um Pull Request.
+
+Antes de abrir o PR, rode `./mvnw clean test` e, se possível, `docker compose up -d --build` para validar a stack completa.
+
+## Licença
+
+Este repositório não tem arquivo de licença. Se quiser permitir reuso do código, adicione uma licença (por exemplo, MIT) ao repositório.
+
+## Autor
+
+- [Benevanio Santos](https://github.com/Benevanio)
